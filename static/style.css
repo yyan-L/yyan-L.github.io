@@ -36,3 +36,4 @@ body,button,input,textarea,.brand,h1,h2,strong,.identity strong,#publications a,
 .identity{display:block}.identity h1{font-size:clamp(16px,1.6vw,20px);line-height:1.45;padding:0;border:0;margin-top:4px}
 #education article:not([data-school=""]){position:relative;min-height:50px;margin:18px 0;padding:10px 0 10px 130px}#education article:not([data-school=""])::before{content:"";position:absolute;left:0;top:50%;width:110px;height:50px;margin-top:-25px;background:url("auckland.svg") left center/contain no-repeat}#education article[data-school=nus]::before{background:url("nus-chemistry.png") -166px -43px/500px auto no-repeat}#publications article a{color:#014282}#publications .journal{color:#F7811D}
 #education article:not([data-school=""]){max-width:670px;padding:10px 135px 10px 0}#education article:not([data-school=""])::before{left:auto;right:0}#publications .journal{color:inherit;font-weight:400}
+svg,.brand svg{color:#004588}
