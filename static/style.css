@@ -32,3 +32,4 @@ h1{font:normal clamp(20px,2vw,28px)/1.25 Georgia,serif;color:#496583;padding-lef
  .links{margin-top:clamp(28px,8vw,52px)}
 }
 body,button,input,textarea,.brand,h1,h2,strong,.identity strong,#publications a,#publications .author{font-family:Inter,"Microsoft YaHei","PingFang SC",sans-serif}.brand,h2,.identity strong{letter-spacing:-.025em}#publications a{font-size:18px;font-weight:600}#publications small{font-style:normal}.identity strong{display:flex;align-items:center;line-height:1.3}.identity strong span{line-height:1.25;letter-spacing:0}@media(min-width:701px){.identity{align-items:center}}
+#publications .journal{color:#5a45c9;font-weight:600}.identity strong span{font-size:1em;font-weight:700;color:inherit}
