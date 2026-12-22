@@ -19,11 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Check matching rules
         run: node scripts/sync.mjs --test
-      - name: Read Yan Liu's Google Scholar profile
-        run: node scripts/sync.mjs
+      - name: Check Scholar with verified ORCID fallback
+        run: node scripts/sync.mjs --fallback
       - name: Save new publications and refresh GitHub Pages
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,7 +33,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add contents/publications.js
-            git commit -m "Sync new publications from Google Scholar"
+            git commit -m "Sync verified publications"
             git push origin HEAD:main
           elif [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]; then
             exit 0
