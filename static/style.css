@@ -40,3 +40,4 @@ svg,.brand svg{color:#004588}
 nav a.active,nav a:hover{color:#004588;border-color:#004588}
 #education article:not([data-school=""]){max-width:770px}#education a{color:#004588;text-decoration:underline;text-underline-offset:3px}
 .nus{background:url("nus-banner.svg") right center/98.4% auto no-repeat}#education article[data-school=nus]::before{background:url("nus-banner.svg") 0 center/302px auto no-repeat}@media(min-width:701px){#photo{width:21%}.nus{width:73%}}@media(max-width:700px){#photo{width:clamp(84px,25vw,130px)}.identity{max-width:70%}}
+h2 svg{width:32px;height:32px}.nus{background-image:url("%E5%9B%BE%E7%89%879.bmp")}#education article[data-school]:not([data-school=""])::before{background-image:url("%E5%9B%BE%E7%89%876.svg")}#education article[data-school=nus]:not([data-school=""])::before{background:url("%E5%9B%BE%E7%89%877.svg") 0 center/contain no-repeat}
