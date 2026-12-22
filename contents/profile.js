@@ -1,7 +1,7 @@
 const profile={
   "en": "Yan Liu",
   "cn": "刘妍",
-  "subject": "Catalysis & Interfaces",
+  "subject": "Theoretical Catalysis · Electrochemistry · Density Functional Theory · Machine Learning",
   "subtitle": "Department of Chemistry · National University of Singapore",
   "email": "",
   "scholar": "https://scholar.google.com/citations?hl=zh-CN&user=S2sDersAAAAJ",
