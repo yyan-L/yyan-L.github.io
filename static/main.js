@@ -20,7 +20,7 @@ function link(parent,title,url,key){
 link($('menu'),'Home','#homeTop')
 const links=document.querySelector('.links')
 if(d.email)link(links,d.email,'mailto:'+d.email,'email')
-paths.group='M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20';for(let [k,title,ico] of [['scholar','Google Scholar','education'],['rg',d.rg==='https://www.researchgate.net/'?'ResearchGate 官网':'ResearchGate','blogs'],['orcid','ORCID','orcid'],['linkedin','LinkedIn','linkedin'],['github','GitHub','tools'],['group','AI4C Group','group'],['cv','CV','cv']])if(/^https?:\/\//.test(d[k]) || (k==='cv' && /^cv\/[\w.-]+\.pdf$/i.test(d[k])))link(links,title,d[k],ico)
+for(let [k,title,ico] of [['scholar','Google Scholar','education'],['rg',d.rg==='https://www.researchgate.net/'?'ResearchGate 官网':'ResearchGate','blogs'],['orcid','ORCID','orcid'],['linkedin','LinkedIn','linkedin'],['github','GitHub','tools'],['cv','CV','cv']])if(/^https?:\/\//.test(d[k]) || (k==='cv' && /^cv\/[\w.-]+\.pdf$/i.test(d[k])))link(links,title,d[k],ico)
 for(const [key,title] of Object.entries(headings)){
  if(key!=='publications'&&!d[key])continue
  let block=$('about')
