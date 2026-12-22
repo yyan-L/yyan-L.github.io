@@ -48,7 +48,7 @@ for(const [key,title] of Object.entries(headings)){
        if(name==='Yan Liu' && paper.authors.split(', ').filter(n=>n==='Yan Liu').length===1)add(authors,'strong',name).className='author'
        else authors.append(name)
      })
-     add(article,'small',paper.journal+' · '+paper.year+(paper.source?' · '+paper.source:''))
+     const info=add(article,'small'),journal=paper.journal.split(/,? (?=[a-z]?\d)/)[0];add(info,'span',journal).className='journal';info.append(paper.journal.slice(journal.length)+' · '+paper.year+(paper.source?' · '+paper.source:''))
    }
  }
  for(const year of ['All',...years]){
