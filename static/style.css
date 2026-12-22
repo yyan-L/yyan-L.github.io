@@ -16,7 +16,7 @@ h2{font:700 27px Georgia;gap:12px;margin:0 0 15px}h2 svg{width:25px;height:25px}
 #publications small{font-size:15px;font-style:italic}
 .hero{background:white;border-bottom:1px solid #dae4f2}
 .hero .wrap{display:flex;align-items:center;justify-content:space-between;padding:clamp(26px,3.4vw,52px) 0}
-.nus{width:74%;aspect-ratio:5.9;background:url("nus-chemistry.png") 87.2% 58% / 159% auto no-repeat}
+.nus{width:74%;aspect-ratio:5.9;background:url("nus-banner.svg") 87.2% 58% / 159% auto no-repeat}
 #photo{width:16%;aspect-ratio:1;object-fit:cover;border:5px solid white;border-radius:50%;box-shadow:0 4px 20px #07215226}
 #home{padding-top:30px}
 .identity{max-width:100%}
@@ -34,8 +34,9 @@ h1{font:normal clamp(20px,2vw,28px)/1.25 Georgia,serif;color:#496583;padding-lef
 body,button,input,textarea,.brand,h1,h2,strong,.identity strong,#publications a,#publications .author{font-family:Inter,"Microsoft YaHei","PingFang SC",sans-serif}.brand,h2,.identity strong{letter-spacing:-.025em}#publications a{font-size:18px;font-weight:600}#publications small{font-style:normal}.identity strong{display:flex;align-items:center;line-height:1.3}.identity strong span{line-height:1.25;letter-spacing:0}@media(min-width:701px){.identity{align-items:center}}
 #publications .journal{color:#5a45c9;font-weight:600}.identity strong span{font-size:1em;font-weight:700;color:inherit}
 .identity{display:block}.identity h1{font-size:clamp(16px,1.6vw,20px);line-height:1.45;padding:0;border:0;margin-top:4px}
-#education article:not([data-school=""]){position:relative;min-height:50px;margin:18px 0;padding:10px 0 10px 130px}#education article:not([data-school=""])::before{content:"";position:absolute;left:0;top:50%;width:110px;height:50px;margin-top:-25px;background:url("auckland.svg") left center/contain no-repeat}#education article[data-school=nus]::before{background:url("nus-chemistry.png") -166px -43px/500px auto no-repeat}#publications article a{color:#014282}#publications .journal{color:#F7811D}
+#education article:not([data-school=""]){position:relative;min-height:50px;margin:18px 0;padding:10px 0 10px 130px}#education article:not([data-school=""])::before{content:"";position:absolute;left:0;top:50%;width:110px;height:50px;margin-top:-25px;background:url("auckland.svg") left center/contain no-repeat}#education article[data-school=nus]::before{background:url("nus-banner.svg") -166px -43px/500px auto no-repeat}#publications article a{color:#014282}#publications .journal{color:#F7811D}
 #education article:not([data-school=""]){max-width:670px;padding:10px 135px 10px 0}#education article:not([data-school=""])::before{left:auto;right:0}#publications .journal{color:inherit;font-weight:400}
 svg,.brand svg{color:#004588}
 nav a.active,nav a:hover{color:#004588;border-color:#004588}
 #education article:not([data-school=""]){max-width:770px}#education a{color:#004588;text-decoration:underline;text-underline-offset:3px}
+.nus{background:url("nus-banner.svg") right center/98.4% auto no-repeat}#education article[data-school=nus]::before{background:url("nus-banner.svg") 0 center/302px auto no-repeat}@media(min-width:701px){#photo{width:21%}.nus{width:73%}}@media(max-width:700px){#photo{width:clamp(84px,25vw,130px)}.identity{max-width:70%}}
