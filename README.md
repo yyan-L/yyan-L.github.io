@@ -1,0 +1,34 @@
+# Yan LIU
+
+An academic personal website for [Yan LIU](https://yyan-l.github.io/).
+
+## Updating the site
+
+Open this repository in VS Code with `code .` and preview `index.html` in a browser. No build step is required.
+
+| File | What to edit |
+| --- | --- |
+| `contents/profile.js` | Biography, education, awards, blog, tools and links. Empty optional fields are hidden. |
+| `contents/publications.js` | Papers in reverse chronological order. Add a record for each new publication. |
+| `static/yan-liu.jpg` | Profile photograph |
+| `static/style.css` | Layout, typography and author highlight color |
+| `static/art.js` | Molecular illustration |
+| `static/main.js` | Navigation, publication filters and rendering |
+| `cv/` | Optional résumé. Add a public PDF and set the profile's `cv` field to its path, e.g. `cv/Yan-Liu.pdf`. |
+
+The initial 23 papers came from [Google Scholar](https://scholar.google.com/citations?user=S2sDersAAAAJ). The list is a static snapshot. Use full names separated by a comma and space. Only the exact name **Yan Liu** is highlighted. Enter the DOI without its URL prefix.
+
+## Publishing changes
+
+GitHub Pages serves the repository root on `main`. After editing, review and publish changes from PowerShell.
+
+```powershell
+node --check contents/profile.js
+node --check contents/publications.js
+git diff
+git add contents/profile.js contents/publications.js
+git commit -m "Update academic profile and publications"
+git push origin main
+```
+
+The directory structure was inspired by [Guobin Zhao’s academic website](https://github.com/sxm13/GuobinZhao.github.io).
