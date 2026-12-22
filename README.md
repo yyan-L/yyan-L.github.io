@@ -1,4 +1,4 @@
-# Yan LIU
+# Yan Liu
 
 An academic personal website for [Yan LIU](https://yyan-l.github.io/).
 
