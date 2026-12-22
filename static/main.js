@@ -41,11 +41,11 @@ for(const [key,title] of Object.entries(headings)){
    for(const paper of publications){
      if(year!=='All'&&paper.year!==year)continue
      const article=add(list,'article')
-     link(article,paper.title,'https://doi.org/'+paper.doi)
+     link(article,paper.title,paper.doi?'https://doi.org/'+paper.doi:'https://scholar.google.com/citations?view_op=view_citation&user=S2sDersAAAAJ&citation_for_view=S2sDersAAAAJ:'+encodeURIComponent(paper.scholarId))
      const authors=add(article,'div')
      paper.authors.split(', ').forEach((name,i)=>{
        if(i)authors.append(', ')
-       if(name==='Yan Liu')add(authors,'strong',name).className='author'
+       if(name==='Yan Liu' && paper.authors.split(', ').filter(n=>n==='Yan Liu').length===1)add(authors,'strong',name).className='author'
        else authors.append(name)
      })
      add(article,'small',paper.journal+' · '+paper.year)
