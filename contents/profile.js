@@ -15,5 +15,5 @@ const profile={
   "publications": "",
   "awards": "",
   "blogs": "",
-  "tools": "Zotero   ·   Reference management https://www.zotero.org/\nMaterials Project   ·   Materials database https://materialsproject.org/\nASE   ·   Atomic Simulation Environment https://ase-lib.org/"
+  "tools": ""
 }
