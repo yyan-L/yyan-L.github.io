@@ -26,7 +26,7 @@ function parse(html){
  return rows
 }
 async function get(url){
- const r=await fetch(url,{signal:AbortSignal.timeout(25000),headers:{'User-Agent':'YanLiuAcademicHomepage/1.0 (+https://yyan-l.github.io/)'}})
+ const r=await fetch(url,{signal:AbortSignal.timeout(url.includes('crossref.org')?60000:25000),headers:{'User-Agent':'YanLiuAcademicHomepage/1.0 (+https://yyan-l.github.io/)'}})
  if(!r.ok)throw Error(new URL(url).hostname+' returned '+r.status)
  return r
 }
@@ -62,6 +62,24 @@ async function lookup(row){
  const r=await get('https://api.crossref.org/works?rows=5&select=DOI,title,author&query.title='+encodeURIComponent(row.title))
  return (await r.json()).message.items
 }
+function verifiedWork(work){
+ const authors=work.author||[]
+ const names=authors.map(a=>[a.given,a.family].filter(Boolean).join(' '))
+ const title=clean(work.title?.[0])
+ const journal=clean(work['container-title']?.[0])
+ const year=String(work.published?.['date-parts']?.[0]?.[0]||'')
+ if(work.type!=='journal-article'||!title||!journal||!/^\d{4}$/.test(year)||!/^10\.\d{4,9}\/\S+$/i.test(work.DOI))return
+ if(names.some(n=>!n)||names.filter(n=>n==='Yan Liu').length!==1)return
+ if(!authors.some((a,i)=>names[i]==='Yan Liu'&&a.ORCID?.split('/').pop()===orcid))return
+ return {title,authors:names.join(', '),year,journal,doi:work.DOI,source:'Crossref · ORCID'}
+}
+async function fallback(){
+ const endpoint='https://api.crossref.org/works?filter=orcid:'+orcid+'&rows=100&select=title,DOI,author,published,container-title,type&sort=published&order=desc'
+ const data=await (await get(endpoint)).json()
+ const records=data.message.items.map(verifiedWork).filter(Boolean)
+ assert(records.length,'No verified Crossref records')
+ return records
+}
 if(process.argv.includes('--test')){
  const row={title:'Example A',authors:'Y Liu, Y Liu',journal:'Example',year:'2026',scholarId:'demo'}
  const work={title:['Example A'],DOI:'10.1111/example',author:[{given:'Yunxia',family:'Liu'},{given:'Yan',family:'Liu'}]}
@@ -75,13 +93,32 @@ if(process.argv.includes('--test')){
  console.log('Deduplication, enrichment and blocked response tests passed')
 }else{
  const input=process.argv.find(x=>x.startsWith('--fixture='))
- const html=input?readFileSync(input.slice(10),'utf8'):await (await get(url)).text()
- const rows=parse(html)
- const changes=await merge(papers,rows,lookup)
- const report='Scholar rows: '+rows.length+' | added or enriched: '+changes+' | total: '+papers.length
+ let rows,changes,source='Google Scholar'
+ try{
+  if(process.argv.includes('--fallback-test'))throw Error('Testing ORCID fallback')
+  rows=parse(input?readFileSync(input.slice(10),'utf8'):await (await get(url)).text())
+ }catch(error){
+  if(input||!process.argv.includes('--fallback'))throw error
+  console.warn('Scholar unavailable:',error.message)
+  source='Crossref by ORCID'
+  rows=await fallback()
+ }
+ if(source==='Google Scholar'){
+  changes=await merge(papers,rows,lookup)
+  for(const row of rows){
+   const p=papers.find(x=>same(x,row))
+   if(p?.source==='Crossref · ORCID'){delete p.source;changes++}
+  }
+ }else{
+  changes=0
+  for(const row of rows){
+   if(!papers.some(p=>same(p,row))){papers.push(row);changes++}
+  }
+ }
+ const report=source+' rows: '+rows.length+' | added or enriched: '+changes+' | total: '+papers.length
  console.log(report)
  if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,report+'\n')
- if(changes&&!input&&!process.argv.includes('--dry-run')){
+ if(changes&&!input&&!process.argv.includes('--dry-run')&&!process.argv.includes('--fallback-test')){
   papers.sort((a,b)=>b.year.localeCompare(a.year))
   writeFileSync(file,'const publications = '+JSON.stringify(papers,null,2)+';\n')
  }
