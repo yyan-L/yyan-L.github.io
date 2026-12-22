@@ -3,7 +3,7 @@ const profile={
   "cn": "刘妍",
   "subject": "Theoretical Catalysis · Electrochemistry · Density Functional Theory · Machine Learning",
   "subtitle": "Department of Chemistry · National University of Singapore",
-  "email": "",
+  "email": "yan.liu@u.nus.edu",
   "scholar": "https://scholar.google.com/citations?hl=zh-CN&user=S2sDersAAAAJ",
   "orcid": "https://orcid.org/0009-0007-6279-4570",
   "linkedin": "https://www.linkedin.com/in/yanliu0205/",
