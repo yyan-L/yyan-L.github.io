@@ -77,6 +77,14 @@ const publications = [
     "year": "2026"
   },
   {
+    "title": "Leveraging Rh in Mixed Pt/Rh Streams Enables Activity–Durability Synergy in PtCo Intermetallic Fuel Cell Catalysts",
+    "authors": "Jian Cui, Yueyang Lin, Xu Lin, Yifeng Zeng, Yan Liu, Wenjie Zhang, Yuchun Liu, Guoyong Huang, Chunxia Wang, Dapeng Cao, Pengfei Ou",
+    "year": "2026",
+    "journal": "Advanced Materials",
+    "doi": "10.1002/adma.75309",
+    "source": "Crossref · ORCID"
+  },
+  {
     "title": "Thermally-Driven ZnO-Mediated Atomization of FeCuₓO Nanoparticles into FeZnCu Trimetallic Atomic Sites for the Oxygen Reduction Reaction",
     "journal": "ACS Catalysis 15 (22), 19475-19488",
     "doi": "10.1021/acscatal.5c06175",
