@@ -63,7 +63,7 @@ for(const [key,title] of Object.entries(headings)){
  if(m)link(row,line.slice(0,m.index).trim()||m[0],m[0])
  else if(line.includes('·')){let [first,...rest]=line.split('·');add(row,'b',first);row.append(' · '+rest.join('·'))}
  else row.textContent=line
-  if(key==='education')row.dataset.school=/Auckland/.test(line)?'auckland':/Singapore/.test(line)?'nus':''
+  if(key==='education')row.dataset.school=/Auckland/.test(line)?'auckland':/Singapore/.test(line)?'nus':'';const b=row.querySelector('b');if(key==='education'&&b&&d.group&&b.textContent.includes('AI4C Group')){const [x,y]=b.textContent.split('AI4C Group');b.textContent=x;link(b,'AI4C Group',d.group);b.append(y)}
  }
 }
 const nav=[...$('menu').children]
