@@ -38,3 +38,4 @@ body,button,input,textarea,.brand,h1,h2,strong,.identity strong,#publications a,
 #education article:not([data-school=""]){max-width:670px;padding:10px 135px 10px 0}#education article:not([data-school=""])::before{left:auto;right:0}#publications .journal{color:inherit;font-weight:400}
 svg,.brand svg{color:#004588}
 nav a.active,nav a:hover{color:#004588;border-color:#004588}
+#education article:not([data-school=""]){max-width:770px}#education a{color:#004588;text-decoration:underline;text-underline-offset:3px}
