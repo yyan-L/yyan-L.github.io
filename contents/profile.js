@@ -1,6 +1,6 @@
 const profile={
-  "en": "Yan LIU",
-  "cn": "",
+  "en": "Yan Liu",
+  "cn": "刘妍",
   "subject": "Catalysis & Interfaces",
   "subtitle": "Department of Chemistry · National University of Singapore",
   "email": "",
