@@ -20,7 +20,7 @@ function link(parent,title,url,key){
 link($('menu'),'Home','#homeTop')
 const links=document.querySelector('.links')
 if(d.email)link(links,d.email,'mailto:'+d.email,'email')
-for(let [k,title,ico] of [['scholar','Google Scholar','education'],['orcid','ORCID','orcid'],['linkedin','LinkedIn','linkedin'],['rg',d.rg==='https://www.researchgate.net/'?'ResearchGate 官网':'ResearchGate','blogs'],['github','GitHub','tools'],['cv','CV','cv']])if(/^https?:\/\//.test(d[k]) || (k==='cv' && /^cv\/[\w.-]+\.pdf$/i.test(d[k])))link(links,title,d[k],ico)
+for(let [k,title,ico] of [['scholar','Google Scholar','education'],['rg',d.rg==='https://www.researchgate.net/'?'ResearchGate 官网':'ResearchGate','blogs'],['orcid','ORCID','orcid'],['linkedin','LinkedIn','linkedin'],['github','GitHub','tools'],['cv','CV','cv']])if(/^https?:\/\//.test(d[k]) || (k==='cv' && /^cv\/[\w.-]+\.pdf$/i.test(d[k])))link(links,title,d[k],ico)
 for(const [key,title] of Object.entries(headings)){
  if(key!=='publications'&&!d[key])continue
  let block=$('about')
